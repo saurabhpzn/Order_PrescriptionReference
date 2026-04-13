@@ -1,0 +1,355 @@
+/* C4C v2 / Fiori-style density: ~12–13px type, 8×12px cells, #f7f8f9 column header strip */
+
+.section {
+  --border: #e5e5e5;
+  --bg: #ffffff;
+  --text: #32363a;
+  --text-muted: #6a6d70;
+  --table-header-bg: #f7f8f9;
+  --row-hover: #f5f6f7;
+  --toolbar-blue: #0854a0;
+  /* Viewport: header + 10 data rows — no vertical scroll until more than 10 rows */
+  --table-header-height: 36px;
+  --table-row-height: 34px;
+  --table-visible-rows: 10;
+  --table-body-max-height: calc(
+    var(--table-row-height) * var(--table-visible-rows)
+  );
+  --table-viewport-height: calc(
+    var(--table-header-height) + var(--table-body-max-height)
+  );
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  font-family:
+    var(--font-sap, "72", "72full", Arial, Helvetica, sans-serif);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-width: 0;
+}
+
+.searchInput {
+  box-sizing: border-box;
+  width: min(200px, 42vw);
+  min-width: 120px;
+  height: 28px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--toolbar-blue);
+  box-shadow: 0 0 0 1px var(--toolbar-blue);
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.toolbarButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  color: var(--toolbar-blue);
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.toolbarButton:hover {
+  background: var(--table-header-bg);
+}
+
+.toolbarButton:focus-visible {
+  outline: 2px solid var(--toolbar-blue);
+  outline-offset: 1px;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+  text-align: center;
+  background: var(--bg);
+}
+
+.loading {
+  margin: 0;
+  padding: 24px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+  text-align: center;
+  background: var(--bg);
+}
+
+.error {
+  margin: 0;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #bb0000;
+  text-align: center;
+  background: #fff8f8;
+  border-bottom: 1px solid var(--border);
+}
+
+.hint {
+  margin: 0;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  text-align: left;
+  background: #fffbf0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hintCode {
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.prescriptionLink {
+  color: var(--toolbar-blue);
+  text-decoration: none;
+}
+
+.prescriptionLink:hover {
+  text-decoration: underline;
+}
+
+.tableWrap {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: var(--table-viewport-height);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: var(--bg);
+}
+
+.table thead {
+  background: var(--table-header-bg);
+}
+
+.table thead tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: middle;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.table th {
+  min-height: var(--table-header-height);
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text);
+  background: var(--table-header-bg);
+  white-space: normal;
+  border-bottom: none;
+}
+
+/* Column widths for fixed layout (no horizontal scroll) */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+  width: 24%;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  width: 14%;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  width: 22%;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4) {
+  width: 40%;
+}
+
+.sortableTh {
+  vertical-align: middle;
+}
+
+.columnHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  margin: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.columnHeaderBtn:hover {
+  background: rgba(8, 84, 160, 0.06);
+}
+
+.columnHeaderBtn:focus-visible {
+  outline: 2px solid var(--toolbar-blue);
+  outline-offset: 1px;
+}
+
+.sortChevron {
+  flex-shrink: 0;
+  color: var(--toolbar-blue);
+  opacity: 0.85;
+}
+
+.sortChevronInactive {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+/*
+ * Portaled to document.body — must use literal colors here.
+ * var(--bg) etc. live on .section only; outside that subtree they are unset → transparent menu.
+ */
+.sortMenu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 188px;
+  padding: 4px 0;
+  margin: 0;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.sortMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  margin: 0;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  color: #32363a;
+  text-align: left;
+  background-color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+.sortMenuItem:hover {
+  background-color: #f5f6f7;
+}
+
+.sortMenuItem:focus-visible {
+  outline: 2px solid #0854a0;
+  outline-offset: -2px;
+}
+
+.sortMenuIcon {
+  flex-shrink: 0;
+  color: #0854a0;
+}
+
+.table tbody td {
+  min-height: var(--table-row-height);
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody td .prescriptionLink {
+  word-break: break-word;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: var(--row-hover);
+}

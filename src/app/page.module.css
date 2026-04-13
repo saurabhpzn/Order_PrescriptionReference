@@ -1,0 +1,14 @@
+.main {
+  padding: 0.75rem 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Mimics width of a C4C v2 item detail facet; table supplies its own card border. */
+.panel {
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+}

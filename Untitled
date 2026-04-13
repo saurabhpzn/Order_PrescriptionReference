@@ -1,0 +1,19 @@
+# Copy to .env.local (never commit .env.local). Rotate secrets if they were exposed.
+
+# OAuth (XSUAA) — client credentials
+CLINIMED_TOKEN_URL=https://YOUR_SUBDOMAIN.authentication.ap10.hana.ondemand.com/oauth/token
+CLINIMED_CLIENT_ID=
+CLINIMED_CLIENT_SECRET=
+
+# OData v4 entity set (no trailing $filter; full URL to the collection)
+CLINIMED_ODATA_PRESCRIPTION_URL=https://YOUR_HOST/odata/v4/YOUR_SERVICE/CustBO_Order_PrescriptionReference
+
+# CDS property name used in $filter for the Sales Order Item UUID (match your .cds / $metadata)
+CLINIMED_ODATA_ITEM_UUID_PROPERTY=itemUUID
+
+# Use OData guid literal: Property eq guid'uuid'. Set to "false" for string: Property eq 'uuid'
+CLINIMED_ODATA_ITEM_UUID_AS_GUID=true
+
+# Optional: deep link for Prescription ID column. Replace when you have the final C4C URL pattern.
+# Example: https://example.crm.cloud.sap/shell#Prescription-display?prescriptionId={prescriptionId}
+PRESCRIPTION_DEEP_LINK_TEMPLATE=
